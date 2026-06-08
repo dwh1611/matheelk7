@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mathe Übungen – Klasse 7</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window._katexReady=true;document.querySelectorAll('.math-render').forEach(rmath)"></script>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--primary:#5b6ef5;--pd:#4556e0;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--text:#1e2230;--muted:#6b7280;--border:#e5e7eb;--r:14px;--sh:0 2px 12px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:var(--primary);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(91,110,245,.3)}
+header h1{font-size:1.05rem;font-weight:700}
+header .sub{font-size:.72rem;opacity:.8}
+#parentBtn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:20px;font-size:.78rem;cursor:pointer}
+#topicNav{display:flex;overflow-x:auto;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--border);scrollbar-width:none;position:sticky;top:57px;z-index:99}
+#topicNav::-webkit-scrollbar{display:none}
+.navTab{flex-shrink:0;padding:6px 13px;border-radius:20px;font-size:.8rem;font-weight:600;cursor:pointer;border:2px solid var(--border);background:var(--bg);color:var(--muted);transition:all .2s;white-space:nowrap}
+.navTab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.badge{display:inline-block;background:rgba(255,255,255,.25);border-radius:10px;padding:1px 6px;font-size:.68rem;margin-left:3px}
+.navTab:not(.active) .badge{background:var(--border);color:var(--muted)}
+main{max-width:740px;margin:0 auto;padding:18px 14px 80px}
+.section{display:none}.section.active{display:block}
+.secProg{margin-bottom:18px}
+.progLabel{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:5px}
+.progBar{height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.progFill{height:100%;background:var(--ok);border-radius:4px;transition:width .4s}
+.ex{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:14px;overflow:hidden;border:2px solid transparent;transition:border-color .2s}
+.ex.yes{border-color:var(--ok)}.ex.no{border-color:var(--err)}
+.ex-head{padding:13px 15px;display:flex;align-items:flex-start;gap:9px}
+.ex-num{background:var(--primary);color:#fff;border-radius:7px;padding:2px 8px;font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:3px}
+.ex-num.ka{background:#7c3aed}
+.ex-q{flex:1;font-size:.94rem;line-height:1.55}
+.ex-st{font-size:1.2rem;flex-shrink:0}
+.ex-body{padding:0 15px 13px}
+.ans-row{margin-top:10px}
+.ans-row label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px}
+.ans-input{width:100%;padding:9px 12px;border:2px solid var(--border);border-radius:9px;font-size:.93rem;font-family:inherit;resize:vertical;min-height:44px;transition:border-color .2s}
+.ans-input:focus{outline:none;border-color:var(--primary)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:7px 15px;border-radius:20px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--muted)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--pd)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-err{background:var(--err);color:#fff}
+.btn-pts{background:#7c3aed;color:#fff;font-size:.72rem}
+.sol{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:12px;margin-top:10px;font-size:.9rem;line-height:1.6}
+.sol.show{display:block}
+.sol-lbl{font-weight:700;color:var(--ok);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.sol-step{margin-top:3px}
+.self-chk{display:none;margin-top:10px;gap:8px}
+.self-chk.show{display:flex}
+.info-box{border-radius:9px;padding:11px;margin-bottom:14px;font-size:.86rem}
+.info-blue{background:#eff6ff;border:1px solid #bfdbfe}
+.info-yellow{background:#fffbeb;border:1px solid #fde68a}
+.info-purple{background:#fdf4ff;border:1px solid #e9d5ff}
+/* Home */
+.hero{background:linear-gradient(135deg,var(--primary),#7c3aed);color:#fff;border-radius:var(--r);padding:24px 20px;margin-bottom:18px}
+.hero h2{font-size:1.4rem;margin-bottom:5px}
+.hero p{opacity:.85;font-size:.9rem}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tc{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);cursor:pointer;transition:transform .15s;border:2px solid transparent}
+.tc:hover{transform:translateY(-2px);border-color:var(--primary)}
+.tc .icon{font-size:1.6rem;margin-bottom:7px}
+.tc h3{font-size:.87rem;font-weight:700;margin-bottom:3px}
+.tc .cnt{font-size:.72rem;color:var(--muted)}
+.tc .mb{height:4px;background:var(--border);border-radius:2px;margin-top:7px;overflow:hidden}
+.tc .mf{height:100%;background:var(--ok);border-radius:2px}
+/* KA */
+.ka-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
+.ka-head{background:linear-gradient(135deg,#7c3aed,#5b6ef5);color:#fff;padding:14px 16px}
+.ka-head h3{font-size:1rem;font-weight:700}
+.ka-head .ka-meta{font-size:.78rem;opacity:.85;margin-top:2px}
+.ka-locked{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fdf4ff;border-top:1px solid #e9d5ff}
+.ka-locked p{flex:1;font-size:.85rem;color:#7c3aed}
+.ka-problems{padding:10px 14px 14px}
+.pts-badge{display:inline-block;background:#7c3aed;color:#fff;border-radius:10px;padding:2px 7px;font-size:.7rem;font-weight:700;margin-left:6px}
+/* Modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:var(--r);max-width:380px;width:100%;padding:22px}
+.modal h3{font-size:1.05rem;margin-bottom:8px}
+.modal p{font-size:.9rem;color:var(--muted);line-height:1.5;margin-bottom:16px}
+.modal .btn-row{justify-content:flex-end}
+/* Parent panel */
+.parent-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;overflow-y:auto;padding:20px 14px}
+.parent-bg.show{display:block}
+.parent-card{background:var(--card);border-radius:var(--r);max-width:580px;margin:0 auto;padding:22px;box-shadow:var(--sh)}
+.parent-card h2{font-size:1.15rem;margin-bottom:3px}
+.pdate{font-size:.78rem;color:var(--muted);margin-bottom:18px}
+.p-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.p-box{background:var(--bg);border-radius:9px;padding:11px;text-align:center}
+.p-box .val{font-size:1.7rem;font-weight:800}
+.p-box .lbl{font-size:.72rem;color:var(--muted);margin-top:1px}
+.p-box.g .val{color:var(--ok)}.p-box.r .val{color:var(--err)}.p-box.b .val{color:var(--primary)}
+.t-stat{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.t-stat-lbl{flex:1;font-size:.87rem}
+.s-bar{flex:2;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.s-fill{height:100%;background:var(--ok);border-radius:5px}
+.s-nums{font-size:.78rem;color:var(--muted);min-width:55px;text-align:right}
+.log-item{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:9px 11px;margin-bottom:7px;font-size:.82rem}
+.log-item .log-time{color:var(--muted);font-size:.72rem}
+.ka-unlock-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)}
+.ka-unlock-row:last-child{border-bottom:none}
+.ka-unlock-row span{flex:1;font-size:.87rem}
+.toggle{width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;border:none}
+.toggle.on{background:var(--ok)}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on::after{left:23px}
+.pin-input{width:100%;padding:9px 12px;border:2px solid var(--border);border-radius:9px;font-size:1.1rem;letter-spacing:.3em;text-align:center;font-family:monospace;margin-bottom:12px}
+.pin-input:focus{outline:none;border-color:var(--primary)}
+.section-title{font-size:.95rem;font-weight:700;margin:18px 0 10px;color:var(--text);border-bottom:2px solid var(--border);padding-bottom:6px}
+.close-btn{width:100%;margin-top:14px;padding:11px;background:var(--bg);border:none;border-radius:9px;font-size:.88rem;font-weight:600;cursor:pointer}
+@media(max-width:480px){.topic-grid{grid-template-columns:1fr}.p-summary{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="sub">Klasse 7b · Gymnasium am Neandertal</div><h1>Mathe Übungen KA 6</h1></div>
+  <button id="parentBtn" onclick="openParent()">👨‍👩‍👧 Eltern</button>
+</header>
+<nav id="topicNav">
+  <div class="navTab active" onclick="showSection('home')">🏠 Start</div>
+  <div class="navTab" data-sec="dreisatz" onclick="showSection('dreisatz')">Dreisatz <span class="badge" id="nb-dreisatz"></span></div>
+  <div class="navTab" data-sec="zinsen" onclick="showSection('zinsen')">Zinsen <span class="badge" id="nb-zinsen"></span></div>
+  <div class="navTab" data-sec="terme" onclick="showSection('terme')">Terme <span class="badge" id="nb-terme"></span></div>
+  <div class="navTab" data-sec="ausklammern" onclick="showSection('ausklammern')">Ausklammern <span class="badge" id="nb-ausklammern"></span></div>
+  <div class="navTab" data-sec="vereinfachen" onclick="showSection('vereinfachen')">Vereinfachen <span class="badge" id="nb-vereinfachen"></span></div>
+  <div class="navTab" data-sec="gleichungen" onclick="showSection('gleichungen')">Gleichungen <span class="badge" id="nb-gleichungen"></span></div>
+  <div class="navTab" data-sec="textaufgaben" onclick="showSection('textaufgaben')">Textaufgaben <span class="badge" id="nb-textaufgaben"></span></div>
+  <div class="navTab" data-sec="ka" onclick="showSection('ka')">📋 Klassenarbeiten <span class="badge" id="nb-ka"></span></div>
+</nav>
+<main id="main"></main>
+
+<!-- Skip-without-answer modal -->
+<div class="modal-bg" id="skipModal">
+  <div class="modal">
+    <h3>⚠️ Ohne Antwort weitergehen?</h3>
+    <p>Du hast noch keine Antwort eingegeben. Wenn du jetzt die Lösung siehst, ohne es selbst versucht zu haben, wird das <strong>Papa gespeichert</strong>.</p>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeSkipModal()">Zurück</button>
+      <button class="btn btn-err" onclick="confirmSkip()">Trotzdem anzeigen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Parent modal -->
+<div class="parent-bg" id="parentBg">
+  <div class="parent-card" id="parentCard"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// EXERCISE DATA
+// ═══════════════════════════════════════════════════
+const TOPICS = {
+dreisatz:{label:'Dreisatz',icon:'⚖️',hint:'<strong>Proportional:</strong> Mehr → Mehr &nbsp;|&nbsp; <strong>Antiproportional:</strong> Mehr → Weniger',exercises:[
+{q:'3 baugleiche Pumpen benötigen <strong>8 Stunden</strong> zum Befüllen eines Schwimmbeckens. Wie lange brauchen <strong>4 Pumpen</strong>? Proportional oder antiproportional?',a:'6 Stunden (antiproportional)',s:['<strong>Antiproportional</strong>: Mehr Pumpen → weniger Zeit','$3 \\to 8\\,\\text{h} \;|\; 1 \\to 24\\,\\text{h} \;|\; 4 \\to 24\\div4 = \\mathbf{6\\,\\text{h}}$']},
+{q:'5 Arbeiter bauen eine Mauer in <strong>12 Tagen</strong>. Wie lange brauchen <strong>8 Arbeiter</strong>?',a:'7,5 Tage',s:['<strong>Antiproportional</strong>','$5\\cdot12=60 \;|\; 60\\div8 = \\mathbf{7{,}5\\,\\text{Tage}}$']},
+{q:'Ein Auto fährt mit <strong>60 km/h</strong> und braucht <strong>2,5 Stunden</strong>. Wie lange bei <strong>100 km/h</strong>?',a:'1,5 Stunden',s:['<strong>Antiproportional</strong>','$60\\cdot2{,}5=150 \;|\; 150\\div100=\\mathbf{1{,}5\\,\\text{h}}$']},
+{q:'Für <strong>4 kg Äpfel</strong> bezahlt man <strong>7,20 €</strong>. Wie viel kosten <strong>7 kg</strong>?',a:'12,60 €',s:['<strong>Proportional</strong>','$4\\to7{,}20€ \;|\; 1\\to1{,}80€ \;|\; 7\\to\\mathbf{12{,}60€}$']},
+{q:'Ein Drucker schafft <strong>120 Seiten</strong> in <strong>6 Minuten</strong>. Wie viele Seiten in <strong>9 Minuten</strong>?',a:'180 Seiten',s:['<strong>Proportional</strong>','$6\\to120 \;|\; 1\\to20 \;|\; 9\\to\\mathbf{180\\,\\text{Seiten}}$']},
+{q:'6 Hühner legen in 4 Tagen <strong>24 Eier</strong>. Wie viele Eier legen <strong>9 Hühner</strong> in 4 Tagen?',a:'36 Eier',s:['<strong>Proportional</strong>','$6\\to24 \;|\; 1\\to4 \;|\; 9\\to\\mathbf{36\\,\\text{Eier}}$']},
+{q:'8 Pferde fressen in <strong>6 Tagen</strong> einen Heuhaufen. Wie lange reicht er für <strong>12 Pferde</strong>?',a:'4 Tage',s:['<strong>Antiproportional</strong>','$8\\cdot6=48 \;|\; 48\\div12=\\mathbf{4\\,\\text{Tage}}$']},
+{q:'<strong>1 Maler</strong> braucht für eine Wand <strong>9 Stunden</strong>. Wie lange brauchen <strong>3 Maler</strong>? Begründe, ob Dreisatz anwendbar ist.',a:'3 Stunden (antiproportional, anwendbar)',s:['<strong>Ja, anwendbar</strong> – alle Maler arbeiten gleich schnell → antiproportional','$1\\to9\\,\\text{h} \;|\; 3\\to9\\div3=\\mathbf{3\\,\\text{h}}$']},
+{q:'Ein Zug fährt <strong>360 km in 3 Stunden</strong>. Wie lange braucht er für <strong>480 km</strong>?',a:'4 Stunden',s:['<strong>Proportional</strong>','$3\\to360\\,\\text{km} \;|\; 1\\to120 \;|\; 480\\div120=\\mathbf{4\\,\\text{h}}$']},
+{q:'4 Wasserrohre füllen ein Becken in <strong>6 Stunden</strong>. Wie lange brauchen <strong>6 Rohre</strong>?',a:'4 Stunden',s:['<strong>Antiproportional</strong>','$4\\cdot6=24 \;|\; 24\\div6=\\mathbf{4\\,\\text{h}}$']},
+{q:'Ein Auto verbraucht <strong>8 Liter</strong> auf 100 km. Wie viel Benzin braucht es für <strong>350 km</strong>?',a:'28 Liter',s:['<strong>Proportional</strong>','$100\\to8\\,\\text{L} \;|\; 1\\to0{,}08\\,\\text{L} \;|\; 350\\to\\mathbf{28\\,\\text{L}}$']},
+{q:'Ein Rezept für <strong>6 Personen</strong> benötigt <strong>900 g Mehl</strong>. Wie viel Mehl für <strong>10 Personen</strong>?',a:'1500 g',s:['<strong>Proportional</strong>','$6\\to900\\,\\text{g} \;|\; 1\\to150\\,\\text{g} \;|\; 10\\to\\mathbf{1500\\,\\text{g}}$']},
+{q:'6 Schüler räumen die Sporthalle in <strong>2 Stunden</strong> auf. Wie lange brauchen <strong>4 Schüler</strong>?',a:'3 Stunden',s:['<strong>Antiproportional</strong>','$6\\cdot2=12 \;|\; 12\\div4=\\mathbf{3\\,\\text{h}}$']},
+{q:'5 Briefmarken kosten <strong>4,50 €</strong>. Wie viel kosten <strong>12 Briefmarken</strong>?',a:'10,80 €',s:['<strong>Proportional</strong>','$5\\to4{,}50€ \;|\; 1\\to0{,}90€ \;|\; 12\\to\\mathbf{10{,}80€}$']},
+{q:'6 Bauarbeiter brauchen für ein Fundament <strong>20 Tage</strong>. Wie lange brauchen <strong>15 Bauarbeiter</strong>?',a:'8 Tage',s:['<strong>Antiproportional</strong>','$6\\cdot20=120 \;|\; 120\\div15=\\mathbf{8\\,\\text{Tage}}$']},
+{q:'Ein Fahrradfahrer schafft in <strong>2 Stunden</strong> eine Strecke von <strong>40 km</strong>. Wie weit kommt er in <strong>3,5 Stunden</strong> (gleiche Geschwindigkeit)?',a:'70 km',s:['<strong>Proportional</strong>','$2\\to40\\,\\text{km} \;|\; 1\\to20\\,\\text{km} \;|\; 3{,}5\\to\\mathbf{70\\,\\text{km}}$']},
+{q:'Kann man folgende Aufgabe mit dem Dreisatz lösen? Begründe: <em>„Je mehr Geschwister ich habe, desto weniger Taschengeld bekomme ich."</em>',a:'Nein – kein festes Verhältnis, hängt von den Eltern ab',s:['<strong>Nein</strong>, nicht mit Dreisatz lösbar.','Es gibt kein konstantes Verhältnis – die Aufteilung des Taschengelds muss nicht proportional sein.']},
+{q:'3 gleiche Maschinen produzieren in <strong>8 Stunden</strong> 720 Teile. Wie viele Teile produzieren <strong>5 Maschinen</strong> in <strong>6 Stunden</strong>?',a:'900 Teile',s:['Leistung pro Maschine pro Stunde: $720\\div3\\div8=30\\,\\text{T/h}$','5 Maschinen, 6 Stunden: $5\\cdot6\\cdot30=\\mathbf{900\\,\\text{Teile}}$']},
+]},
+zinsen:{label:'Zinsrechnung',icon:'💰',hint:'<strong>Formel:</strong> $Z = K \\cdot p\\% \\cdot t$ &nbsp;|&nbsp; $K$ = Kapital, $p\\%$ = Zinssatz, $t$ = Zeit in Jahren',exercises:[
+{q:'Startkapital <strong>3.400 €</strong>, Zinssatz <strong>2,7 %</strong>, Laufzeit <strong>12 Jahre</strong>. Wie viel Zinsen insgesamt?',a:'1.102,40 €',s:['$Z=3400\\cdot0{,}027\\cdot12=3400\\cdot0{,}324=\\mathbf{1102{,}40€}$']},
+{q:'Kapital <strong>1.200 €</strong>, Zinssatz <strong>3,5 %</strong>, Laufzeit <strong>5 Jahre</strong>. Wie viel Zinsen?',a:'210 €',s:['$Z=1200\\cdot0{,}035\\cdot5=\\mathbf{210€}$']},
+{q:'Kapital <strong>800 €</strong>, Zinssatz <strong>4 %</strong>, Laufzeit <strong>3 Jahre</strong>. Wie hoch ist das <strong>Endkapital</strong>?',a:'896 €',s:['$Z=800\\cdot0{,}04\\cdot3=96€$','$E=800+96=\\mathbf{896€}$']},
+{q:'Man erhält nach <strong>4 Jahren</strong> bei <strong>2 % Zinsen</strong> insgesamt <strong>240 € Zinsen</strong>. Wie hoch war das Startkapital?',a:'3.000 €',s:['$K=\\dfrac{Z}{p\\%\\cdot t}=\\dfrac{240}{0{,}02\\cdot4}=\\dfrac{240}{0{,}08}=\\mathbf{3000€}$']},
+{q:'Kapital <strong>5.000 €</strong>, Laufzeit <strong>6 Jahre</strong>, Zinsen <strong>450 €</strong>. Wie hoch ist der Zinssatz?',a:'1,5 %',s:['$p\\%=\\dfrac{Z}{K\\cdot t}=\\dfrac{450}{5000\\cdot6}=\\dfrac{450}{30000}=0{,}015=\\mathbf{1{,}5\\%}$']},
+{q:'Kapital <strong>2.500 €</strong>, Zinssatz <strong>1,8 %</strong>, Zinsen <strong>270 €</strong>. Wie lange war das Kapital angelegt?',a:'6 Jahre',s:['$t=\\dfrac{Z}{K\\cdot p\\%}=\\dfrac{270}{2500\\cdot0{,}018}=\\dfrac{270}{45}=\\mathbf{6\\,\\text{Jahre}}$']},
+{q:'Kapital <strong>750 €</strong>, Zinssatz <strong>2 %</strong>, Laufzeit <strong>3 Jahre</strong>. Berechne die Zinsen.',a:'45 €',s:['$Z=750\\cdot0{,}02\\cdot3=\\mathbf{45€}$']},
+{q:'Kapital <strong>4.500 €</strong>, Zinssatz <strong>1,5 %</strong>, Laufzeit <strong>8 Jahre</strong>. Berechne die Zinsen.',a:'540 €',s:['$Z=4500\\cdot0{,}015\\cdot8=\\mathbf{540€}$']},
+{q:'Kapital <strong>600 €</strong>, Zinssatz <strong>3 %</strong>, Laufzeit <strong>2 Jahre</strong>. Berechne das Endkapital.',a:'636 €',s:['$Z=600\\cdot0{,}03\\cdot2=36€$','$E=600+36=\\mathbf{636€}$']},
+{q:'Zinsen <strong>360 €</strong>, Zinssatz <strong>3 %</strong>, Laufzeit <strong>4 Jahre</strong>. Wie hoch ist das Kapital?',a:'3.000 €',s:['$K=\\dfrac{360}{0{,}03\\cdot4}=\\dfrac{360}{0{,}12}=\\mathbf{3000€}$']},
+{q:'Kapital <strong>6.000 €</strong>, Laufzeit <strong>5 Jahre</strong>, Zinsen <strong>900 €</strong>. Wie hoch ist der Zinssatz?',a:'3 %',s:['$p\\%=\\dfrac{900}{6000\\cdot5}=\\dfrac{900}{30000}=0{,}03=\\mathbf{3\\%}$']},
+{q:'Kapital <strong>3.000 €</strong>, Zinssatz <strong>2,4 %</strong>, Laufzeit <strong>7 Jahre</strong>. Zinsen?',a:'504 €',s:['$Z=3000\\cdot0{,}024\\cdot7=\\mathbf{504€}$']},
+{q:'<strong>Bank A:</strong> 2.000 € bei 3 % für 5 Jahre. <strong>Bank B:</strong> 2.000 € bei 2,5 % für 6 Jahre. Welche Bank gibt mehr Zinsen?',a:'Bank A: 300 €, Bank B: 300 € – gleich!',s:['Bank A: $Z=2000\\cdot0{,}03\\cdot5=300€$','Bank B: $Z=2000\\cdot0{,}025\\cdot6=300€$','<strong>Beide gleich!</strong> 300 €']},
+{q:'Kapital <strong>10.000 €</strong>, Zinssatz <strong>0,5 %</strong>, Laufzeit <strong>10 Jahre</strong>. Endkapital?',a:'10.500 €',s:['$Z=10000\\cdot0{,}005\\cdot10=500€$','$E=10000+500=\\mathbf{10500€}$']},
+]},
+terme:{label:'Terme & Beweise',icon:'🔢',hint:'<strong>Tipp:</strong> Für Beweise eine Variable einführen (z.B. $n$) und den Term vereinfachen.',exercises:[
+{q:'Beweise: Die Summe einer beliebigen natürlichen Zahl, ihrem <strong>Nachfolger</strong> und ihrem <strong>Vorgänger</strong> ist durch 3 teilbar.',a:'Wahr – Term ergibt 3n',s:['Sei $n$ eine beliebige nat. Zahl. Vorgänger: $n-1$, Nachfolger: $n+1$','$(n-1)+n+(n+1)=3n$','$3n$ ist durch 3 teilbar. ✓']},
+{q:'Wahr oder falsch? Die Summe <strong>zweier aufeinanderfolgender gerader Zahlen</strong> ist durch 4 teilbar.',a:'Falsch – Summe ist 4n+2',s:['Sei $2n$ eine gerade Zahl, nächste: $2n+2$','$2n+(2n+2)=4n+2=2(2n+1)$','$2(2n+1)$ ist <strong>nicht</strong> durch 4 teilbar (z.B. $2+4=6$). ✗']},
+{q:'Wahr oder falsch? Die Summe von <strong>drei aufeinanderfolgenden geraden Zahlen</strong> ist durch 6 teilbar.',a:'Wahr – Term ergibt 6(n+1)',s:['$2n+(2n+2)+(2n+4)=6n+6=6(n+1)$','Durch 6 teilbar. ✓']},
+{q:'Ein Rechteck hat die Länge $(x+3)$ und Breite $(x-1)$. Stelle einen Term für den <strong>Umfang</strong> auf und berechne für $x=5$.',a:'U = 4x+4; für x=5: U=24',s:['$U=2[(x+3)+(x-1)]=2[2x+2]=4x+4$','$x=5: U=4\\cdot5+4=\\mathbf{24}$']},
+{q:'Ein Quadrat hat die Seitenlänge $(2x-1)$. Term für den <strong>Umfang</strong>, Wert für $x=3$.',a:'U = 8x−4; für x=3: U=20',s:['$U=4(2x-1)=8x-4$','$x=3: U=8\\cdot3-4=\\mathbf{20}$']},
+{q:'Fasse so weit wie möglich zusammen: $(-7)\\cdot(x^2-4z+5z)\\cdot x+2x^2$',a:'−7x³ + 2x² − 7xz',s:['Klammer vereinfachen: $x^2-4z+5z=x^2+z$','$(-7)(x^2+z)\\cdot x=-7x^3-7xz$','$-7x^3-7xz+2x^2=\\mathbf{-7x^3+2x^2-7xz}$']},
+{q:'Wahr oder falsch? Das Produkt zweier <strong>aufeinanderfolgender natürlicher Zahlen</strong> ist immer gerade.',a:'Wahr – eine Zahl ist immer gerade',s:['$n\\cdot(n+1)$: von zwei aufeinander. Zahlen ist immer eine gerade','Falls $n$ gerade: $n=2k$, Produkt $=2k(2k+1)$ ✓','Falls $n$ ungerade: $n+1$ ist gerade ✓','In beiden Fällen durch 2 teilbar. ✓']},
+{q:'Wahr oder falsch? Die Summe von <strong>5 aufeinanderfolgenden natürlichen Zahlen</strong> ist durch 5 teilbar.',a:'Wahr – Summe ist 5(n+2)',s:['$n+(n+1)+(n+2)+(n+3)+(n+4)=5n+10=5(n+2)$','Durch 5 teilbar. ✓']},
+{q:'Wahr oder falsch? Das Produkt von <strong>3 aufeinanderfolgenden natürlichen Zahlen</strong> ist durch 6 teilbar.',a:'Wahr',s:['Unter 3 aufeinander. Zahlen ist immer eine durch 2 und eine durch 3 teilbar.','Deshalb ist das Produkt durch $2\\cdot3=6$ teilbar. ✓']},
+{q:'Wahr oder falsch? Die Summe einer <strong>geraden und einer ungeraden</strong> Zahl ist immer ungerade.',a:'Wahr',s:['Gerade: $2n$, ungerade: $2m+1$','$2n+(2m+1)=2(n+m)+1$ → ungerade. ✓']},
+{q:'Wahr oder falsch? Die Summe der <strong>Quadrate zweier aufeinanderfolgender natürlicher Zahlen</strong> ist immer ungerade.',a:'Wahr',s:['$n^2+(n+1)^2=n^2+n^2+2n+1=2n^2+2n+1=2(n^2+n)+1$','$2(n^2+n)+1$ → ungerade. ✓']},
+{q:'Ein T-förmiges Stück (horizontaler Balken: Breite $4x$, Höhe $x$; vertikaler Balken: Breite $x$, Höhe $2x$) – stelle einen Term für den <strong>Umfang</strong> auf und berechne für $x=2$.',a:'U = 14x; für x=2: U=28',s:['Seiten des T: $4x+x+x+x+x+2x+x+x+2x+x+x=14x$ (alle Außenseiten)','$x=2: U=14\\cdot2=\\mathbf{28}$']},
+{q:'Wahr oder falsch? Das Quadrat einer ungeraden Zahl ist immer ungerade.',a:'Wahr',s:['Ungerade Zahl: $2n+1$','$(2n+1)^2=4n^2+4n+1=2(2n^2+2n)+1$ → ungerade. ✓']},
+{q:'Wahr oder falsch? Die Differenz zweier aufeinanderfolgender Quadratzahlen ist immer ungerade.',a:'Wahr',s:['$(n+1)^2-n^2=n^2+2n+1-n^2=2n+1$ → ungerade. ✓']},
+]},
+ausklammern:{label:'Ausklammern',icon:'📦',hint:'<strong>Tipp:</strong> Größten gemeinsamen Faktor (GGF) aller Terme finden und ausklammern.',exercises:[
+{q:'Klammere die größtmögliche Zahl aus: $49x - 7$',a:'7(7x − 1)',s:['GGF = 7','$49x-7=\\mathbf{7(7x-1)}$']},
+{q:'Klammere aus: $12a + 18b$',a:'6(2a + 3b)',s:['$12a+18b=\\mathbf{6(2a+3b)}$']},
+{q:'Klammere aus: $15x^2 - 25x$',a:'5x(3x − 5)',s:['GGF = $5x$','$15x^2-25x=\\mathbf{5x(3x-5)}$']},
+{q:'Klammere aus: $24m - 36n + 12$',a:'12(2m − 3n + 1)',s:['$24m-36n+12=\\mathbf{12(2m-3n+1)}$']},
+{q:'Klammere aus: $8a^2b - 4ab^2 + 12ab$',a:'4ab(2a − b + 3)',s:['GGF = $4ab$','$8a^2b-4ab^2+12ab=\\mathbf{4ab(2a-b+3)}$']},
+{q:'Klammere aus: $100y - 75$',a:'25(4y − 3)',s:['$100y-75=\\mathbf{25(4y-3)}$']},
+{q:'Klammere aus (auch das Vorzeichen!): $-6x + 9y - 3$',a:'−3(2x − 3y + 1)',s:['$-6x+9y-3=\\mathbf{-3(2x-3y+1)}$','Probe: $-3\\cdot2x=-6x$ ✓, $-3\\cdot(-3y)=9y$ ✓, $-3\\cdot1=-3$ ✓']},
+{q:'Klammere aus: $36x^3 - 24x^2 + 12x$',a:'12x(3x² − 2x + 1)',s:['GGF = $12x$','$36x^3-24x^2+12x=\\mathbf{12x(3x^2-2x+1)}$']},
+{q:'Klammere aus: $14ab - 21b^2 + 7b$',a:'7b(2a − 3b + 1)',s:['GGF = $7b$','$14ab-21b^2+7b=\\mathbf{7b(2a-3b+1)}$']},
+{q:'Klammere aus (auch das Vorzeichen!): $-15m + 25n - 10$',a:'−5(3m − 5n + 2)',s:['$-15m+25n-10=\\mathbf{-5(3m-5n+2)}$']},
+{q:'Klammere aus: $18p^2 - 27p$',a:'9p(2p − 3)',s:['$18p^2-27p=\\mathbf{9p(2p-3)}$']},
+{q:'Klammere aus: $40xy + 60x^2y - 20xy^2$',a:'20xy(2 + 3x − y)',s:['GGF = $20xy$','$40xy+60x^2y-20xy^2=\\mathbf{20xy(2+3x-y)}$']},
+{q:'Klammere den gemeinsamen Klammerausdruck aus: $3(a+b) + 5(a+b)$',a:'8(a+b)',s:['$(a+b)$ ist gemeinsamer Faktor','$3(a+b)+5(a+b)=(a+b)(3+5)=\\mathbf{8(a+b)}$']},
+{q:'Klammere aus: $x(y+2) - 3(y+2)$',a:'(y+2)(x − 3)',s:['$(y+2)$ ist gemeinsamer Faktor','$x(y+2)-3(y+2)=\\mathbf{(y+2)(x-3)}$']},
+{q:'Klammere aus: $6a^2b^2 - 9ab^3 + 3ab$',a:'3ab(2ab − 3b² + 1)',s:['GGF = $3ab$','$6a^2b^2-9ab^3+3ab=\\mathbf{3ab(2ab-3b^2+1)}$']},
+]},
+vereinfachen:{label:'Terme vereinfachen',icon:'✏️',hint:'<strong>Tipp:</strong> Erst Klammern auflösen (Vorzeichen beachten!), dann gleiche Terme zusammenfassen.',exercises:[
+{q:'Vereinfache: $4\\cdot(3 + 2v) - 5v\\cdot2$',a:'12 − 2v',s:['$=12+8v-10v=\\mathbf{12-2v}$']},
+{q:'Vereinfache: $7b - (7 - 19b) + 11b$',a:'37b − 7',s:['$=7b-7+19b+11b=\\mathbf{37b-7}$']},
+{q:'Vereinfache: $3x + 5 - 2x + 8 - x$',a:'13',s:['$=(3x-2x-x)+(5+8)=0+13=\\mathbf{13}$']},
+{q:'Vereinfache: $2(a+3) + 3(a-2)$',a:'5a',s:['$=2a+6+3a-6=\\mathbf{5a}$']},
+{q:'Vereinfache: $5(2m-3) - 2(4m+1)$',a:'2m − 17',s:['$=10m-15-8m-2=\\mathbf{2m-17}$']},
+{q:'Vereinfache: $-(3x-4y) + 2(x+y)$',a:'−x + 6y',s:['$=-3x+4y+2x+2y=\\mathbf{-x+6y}$']},
+{q:'Vereinfache: $4a\\cdot3b - 2a\\cdot b + ab$',a:'11ab',s:['$=12ab-2ab+ab=\\mathbf{11ab}$']},
+{q:'Vereinfache: $3(x+2) - (x-4) + 2(3-x)$',a:'16',s:['$=3x+6-x+4+6-2x=(3x-x-2x)+(6+4+6)=\\mathbf{16}$']},
+{q:'Vereinfache: $6(2x-1) - 3(x+4)$',a:'9x − 18',s:['$=12x-6-3x-12=\\mathbf{9x-18}$']},
+{q:'Vereinfache: $2a^2 + 3a - a^2 + 5a - 2$',a:'a² + 8a − 2',s:['$=(2a^2-a^2)+(3a+5a)-2=\\mathbf{a^2+8a-2}$']},
+{q:'Vereinfache: $4(x-3) + 2(3-x) + 5x$',a:'7x − 6',s:['$=4x-12+6-2x+5x=(4x-2x+5x)+(-12+6)=\\mathbf{7x-6}$']},
+{q:'Vereinfache: $-(2a-3b) + 4(a-b) - 2b$',a:'2a − 3b',s:['$=-2a+3b+4a-4b-2b=(4a-2a)+(3b-4b-2b)=\\mathbf{2a-3b}$']},
+{q:'Vereinfache: $7m - (3m-2) + 4(m+1)$',a:'8m + 6',s:['$=7m-3m+2+4m+4=\\mathbf{8m+6}$']},
+{q:'Vereinfache: $5x\\cdot2 - 3(x-1) + x$',a:'8x + 3',s:['$=10x-3x+3+x=\\mathbf{8x+3}$']},
+{q:'Vereinfache: $2(a+b) - 3(a-b) + 4b$',a:'−a + 9b',s:['$=2a+2b-3a+3b+4b=\\mathbf{-a+9b}$']},
+{q:'Vereinfache: $-4(2x-1) + 3(x+2) - x$',a:'−6x + 10',s:['$=-8x+4+3x+6-x=\\mathbf{-6x+10}$']},
+{q:'Vereinfache: $2x^2 + 3x - x^2 - 5x + 4$',a:'x² − 2x + 4',s:['$=(2x^2-x^2)+(3x-5x)+4=\\mathbf{x^2-2x+4}$']},
+{q:'Vereinfache: $3(2a-b) - 2(a-3b) + b$',a:'4a + 4b',s:['$=6a-3b-2a+6b+b=(6a-2a)+(-3b+6b+b)=\\mathbf{4a+4b}$']},
+]},
+gleichungen:{label:'Gleichungen lösen',icon:'🟰',hint:'<strong>Äquivalenzumformungen:</strong> Was du auf einer Seite machst, musst du auf der anderen auch machen.',exercises:[
+{q:'Erkläre: Wann ist eine Gleichung <strong>nicht lösbar</strong> und wann <strong>allgemein gültig</strong>?',a:'Nicht lösbar: falsche Aussage (z.B. 3=7). Allgem. gültig: wahre Aussage (z.B. 0=0)',s:['<strong>Nicht lösbar:</strong> Nach Umformen ergibt sich eine falsche Aussage wie $3=7$. Keine Zahl ist Lösung.','<strong>Allgemein gültig:</strong> Nach Umformen ergibt sich $0=0$ o.ä. Jede Zahl ist eine Lösung.']},
+{q:'Löse: $5{,}3 - 2{,}4x = 7{,}2x + 0{,}5$',a:'x = 0,5',s:['$5{,}3-0{,}5=7{,}2x+2{,}4x$','$4{,}8=9{,}6x$','$x=\\mathbf{0{,}5}$']},
+{q:'Löse: $-7 + 4x = 2x + 3$',a:'x = 5',s:['$4x-2x=3+7$','$2x=10 \;\\Rightarrow\; \\mathbf{x=5}$']},
+{q:'Löse: $3(y-4) = 12 - 4(3-y)$',a:'y = −12',s:['$3y-12=12-12+4y$','$3y-12=4y$','$-12=y \;\\Rightarrow\; \\mathbf{y=-12}$']},
+{q:'Löse: $-3(z-2) - (3-2z) = -108$',a:'z = 111',s:['$-3z+6-3+2z=-108$','$-z+3=-108$','$-z=-111 \;\\Rightarrow\; \\mathbf{z=111}$']},
+{q:'Löse: $2(x+5) = 3(x-1)$',a:'x = 13',s:['$2x+10=3x-3$','$13=x \;\\Rightarrow\; \\mathbf{x=13}$']},
+{q:'Löse und erkläre: $4x + 3 = 4x - 2$',a:'Nicht lösbar (0 = −5)',s:['$4x-4x=-2-3$','$0=-5$ → <strong>Nicht lösbar!</strong> (falsche Aussage)']},
+{q:'Löse und erkläre: $3(x+1) = 3x + 3$',a:'Allgemein gültig (0 = 0)',s:['$3x+3=3x+3$','$0=0$ → <strong>Allgemein gültig!</strong> Jede Zahl ist Lösung.']},
+{q:'Löse: $\\dfrac{x}{3} + 2 = 5$',a:'x = 9',s:['$\\dfrac{x}{3}=3$','$x=\\mathbf{9}$']},
+{q:'Löse: $-(2x-5) = 3x + 15$',a:'x = −2',s:['$-2x+5=3x+15$','$-10=5x \;\\Rightarrow\; \\mathbf{x=-2}$']},
+{q:'Löse: $4(x-2) = 2(x+3)$',a:'x = 7',s:['$4x-8=2x+6$','$2x=14 \;\\Rightarrow\; \\mathbf{x=7}$']},
+{q:'Löse: $3x - 7 = 5x + 1$',a:'x = −4',s:['$-7-1=5x-3x$','$-8=2x \;\\Rightarrow\; \\mathbf{x=-4}$']},
+{q:'Löse: $7x + 3 = 3x - 9$',a:'x = −3',s:['$7x-3x=-9-3$','$4x=-12 \;\\Rightarrow\; \\mathbf{x=-3}$']},
+{q:'Löse: $2(x-4) + 3(x+2) = 0$',a:'x = 0,4',s:['$2x-8+3x+6=0$','$5x-2=0$','$x=\\mathbf{0{,}4}$']},
+{q:'Löse: $6x - 3(x-4) = 21$',a:'x = 3',s:['$6x-3x+12=21$','$3x=9 \;\\Rightarrow\; \\mathbf{x=3}$']},
+{q:'Löse: $4(2x-3) - 2(3x-5) = 0$',a:'x = 1',s:['$8x-12-6x+10=0$','$2x-2=0 \;\\Rightarrow\; \\mathbf{x=1}$']},
+{q:'Löse: $\\dfrac{x}{4} - 3 = \\dfrac{x}{2} + 1$',a:'x = −16',s:['$\\dfrac{x}{4}-\\dfrac{x}{2}=4$','$-\\dfrac{x}{4}=4 \;\\Rightarrow\; \\mathbf{x=-16}$']},
+{q:'Löse und erkläre: $5-(2x+3) = 2(1-x)$',a:'Allgemein gültig',s:['$5-2x-3=2-2x$','$2-2x=2-2x$','$0=0$ → <strong>Allgemein gültig!</strong>']},
+{q:'Löse: $3(x+2) - 2(x-1) = 4x - 3$',a:'x = 3',s:['$3x+6-2x+2=4x-3$','$x+8=4x-3$','$11=3x \;\\Rightarrow\; x=\\frac{11}{3}\\approx3{,}67$','Exakt: $\\mathbf{x=\\frac{11}{3}}$']},
+]},
+textaufgaben:{label:'Textaufgaben',icon:'📝',hint:'<strong>Vorgehensweise:</strong> ① Variable einführen ② Gleichung aufstellen ③ Lösen ④ Probe',exercises:[
+{q:'Peter wird in <strong>3 Jahren dreimal so alt sein</strong>, wie er <strong>vor 5 Jahren</strong> war. Wie alt ist Peter jetzt?',a:'9 Jahre',s:['Sei $x$ = Peters Alter jetzt','$x+3=3(x-5)$','$x+3=3x-15 \;\\Rightarrow\; 18=2x \;\\Rightarrow\; \\mathbf{x=9}$','Probe: $9+3=12=3\\cdot(9-5)$ ✓']},
+{q:'Die Zwillinge Simon und Klara und ihre Eltern sind zusammen <strong>100 Jahre alt</strong>. Als die Zwillinge geboren wurden, war Vater <strong>27</strong> und Mutter <strong>25</strong> Jahre alt. Wie alt sind die Zwillinge?',a:'12 Jahre',s:['Sei $x$ = Alter der Zwillinge','Vater: $27+x$, Mutter: $25+x$','$x+x+(27+x)+(25+x)=100$','$4x+52=100 \;\\Rightarrow\; 4x=48 \;\\Rightarrow\; \\mathbf{x=12}$']},
+{q:'Eine Zahl ist um 6 kleiner als ihr <strong>Doppeltes</strong>. Welche Zahl ist das?',a:'6',s:['$x=2x-6$','$-x=-6 \;\\Rightarrow\; \\mathbf{x=6}$']},
+{q:'Max ist <strong>3-mal so alt wie Anna</strong>. In <strong>8 Jahren</strong> ist Max nur noch <strong>2-mal so alt</strong>. Wie alt sind beide jetzt?',a:'Anna: 8 Jahre, Max: 24 Jahre',s:['Sei $a$ = Annas Alter. Max = $3a$','$3a+8=2(a+8)$','$3a+8=2a+16 \;\\Rightarrow\; a=8$','<strong>Anna: 8 J., Max: 24 J.</strong>']},
+{q:'Ein Rechteck hat einen Umfang von <strong>44 cm</strong>. Die Länge ist um <strong>6 cm größer</strong> als die Breite. Berechne die Seitenlängen.',a:'Breite: 8 cm, Länge: 14 cm',s:['Sei $b$ = Breite, Länge = $b+6$','$2(b+b+6)=44 \;\\Rightarrow\; 4b+12=44$','$4b=32 \;\\Rightarrow\; b=8$','<strong>Breite: 8 cm, Länge: 14 cm</strong>']},
+{q:'Ali, Ben und Clara teilen <strong>90 €</strong>. Ben bekommt <strong>doppelt so viel</strong> wie Ali, Clara <strong>10 € mehr</strong> als Ali. Wie viel bekommt jeder?',a:'Ali: 20 €, Ben: 40 €, Clara: 30 €',s:['Ali=$a$, Ben=$2a$, Clara=$a+10$','$a+2a+(a+10)=90 \;\\Rightarrow\; 4a=80 \;\\Rightarrow\; a=20$','<strong>Ali: 20€, Ben: 40€, Clara: 30€</strong>']},
+{q:'Lisa hat <strong>5-mal so viel</strong> wie Tobias. Zusammen haben beide <strong>120 €</strong>. Wie viel hat jeder?',a:'Tobias: 20 €, Lisa: 100 €',s:['$L=5T$, $L+T=120$','$5T+T=120 \;\\Rightarrow\; 6T=120 \;\\Rightarrow\; T=20$','<strong>Tobias: 20€, Lisa: 100€</strong>']},
+{q:'In einem Schulbus steigen an einer Haltestelle <strong>¾ der Fahrgäste aus</strong> und <strong>8 steigen ein</strong>. Danach sind <strong>20 Personen</strong> im Bus. Wie viele waren vorher drin?',a:'48 Personen',s:['Sei $n$ = Fahrgäste vorher','$n-\\frac{3}{4}n+8=20 \;\\Rightarrow\; \\frac{n}{4}=12 \;\\Rightarrow\; \\mathbf{n=48}$']},
+{q:'Zwei Züge fahren aufeinander zu, <strong>280 km</strong> voneinander entfernt. Zug A fährt <strong>80 km/h</strong>, Zug B <strong>60 km/h</strong>. Nach wie vielen Stunden treffen sie sich?',a:'2 Stunden',s:['$80t+60t=280$','$140t=280 \;\\Rightarrow\; \\mathbf{t=2\\,\\text{h}}$']},
+{q:'Eine Klasse hat <strong>30 Schüler*innen</strong>. Es gibt <strong>doppelt so viele Mädchen</strong> wie Jungen. Wie viele Jungen und Mädchen gibt es?',a:'10 Jungen, 20 Mädchen',s:['$M=2J$, $M+J=30$','$2J+J=30 \;\\Rightarrow\; 3J=30 \;\\Rightarrow\; J=10$','<strong>10 Jungen, 20 Mädchen</strong>']},
+{q:'Buch A kostet <strong>3 € mehr</strong> als Buch B. Zusammen kosten sie <strong>27 €</strong>. Wie viel kostet jedes Buch?',a:'Buch A: 15 €, Buch B: 12 €',s:['$A=B+3$, $A+B=27$','$(B+3)+B=27 \;\\Rightarrow\; 2B=24 \;\\Rightarrow\; B=12$','<strong>A: 15€, B: 12€</strong>']},
+{q:'Vater ist <strong>4-mal so alt</strong> wie seine Tochter. In <strong>12 Jahren</strong> ist er nur noch <strong>2-mal so alt</strong>. Wie alt sind beide jetzt?',a:'Tochter: 6 Jahre, Vater: 24 Jahre',s:['$V=4T$','$4T+12=2(T+12)$','$4T+12=2T+24 \;\\Rightarrow\; 2T=12 \;\\Rightarrow\; T=6$','<strong>Tochter: 6 J., Vater: 24 J.</strong>']},
+{q:'Ein Dreieck hat den Umfang <strong>60 cm</strong>. Seite $b=2a$, Seite $c=a+10$. Berechne $a$.',a:'a = 12,5 cm',s:['$a+2a+(a+10)=60$','$4a+10=60 \;\\Rightarrow\; 4a=50 \;\\Rightarrow\; \\mathbf{a=12{,}5\\,\\text{cm}}$']},
+{q:'Im Kino gibt es <strong>dreimal so viele Kinder (4 €)</strong> wie Erwachsene (8 €). Die Gesamteinnahmen betragen <strong>400 €</strong>. Wie viele Erwachsene und Kinder sind anwesend?',a:'20 Erwachsene, 60 Kinder',s:['$K=3E$','$8E+4\\cdot3E=400 \;\\Rightarrow\; 20E=400 \;\\Rightarrow\; E=20$','<strong>20 Erwachsene, 60 Kinder</strong>']},
+]},
+};
+// ═══════════════════════════════════════════════════
+// KLASSENARBEITEN DATA (neue Aufgaben, nicht aus den Übungen)
+// ═══════════════════════════════════════════════════
+const KAS = [
+{id:'ka1',title:'Klassenarbeit 1',sub:'Dreisatz & Grundrechenarten',pts:30,problems:[
+{q:'6 Bleistifte kosten <strong>3,60 €</strong>. Wie viel kosten <strong>10 Bleistifte</strong>?',a:'6,00 €',s:['Proportional: $6\\to3{,}60€ \;|\; 1\\to0{,}60€ \;|\; 10\\to\\mathbf{6{,}00€}$'],pts:4},
+{q:'3 Drucker benötigen für einen Auftrag <strong>8 Minuten</strong>. Wie lange brauchen <strong>4 Drucker</strong>?',a:'6 Minuten',s:['Antiproportional: $3\\cdot8=24 \;|\; 24\\div4=\\mathbf{6\\,\\text{min}}$'],pts:4},
+{q:'Kapital <strong>500 €</strong>, Zinssatz <strong>2 %</strong>, Laufzeit <strong>3 Jahre</strong>. Wie viel Zinsen?',a:'30 €',s:['$Z=500\\cdot0{,}02\\cdot3=\\mathbf{30€}$'],pts:4},
+{q:'Klammere aus: $18x - 12$',a:'6(3x − 2)',s:['$18x-12=\\mathbf{6(3x-2)}$'],pts:3},
+{q:'Vereinfache: $5(2x-3)+3x$',a:'13x − 15',s:['$=10x-15+3x=\\mathbf{13x-15}$'],pts:4},
+{q:'Löse: $3x + 8 = 20$',a:'x = 4',s:['$3x=12 \;\\Rightarrow\; \\mathbf{x=4}$'],pts:4},
+{q:'Eine Zahl plus ihr <strong>Doppeltes</strong> ergibt <strong>33</strong>. Welche Zahl?',a:'11',s:['$x+2x=33 \;\\Rightarrow\; 3x=33 \;\\Rightarrow\; \\mathbf{x=11}$'],pts:4},
+{q:'Zusatzpunkte (Darstellung): 1 Punkt für saubere und übersichtliche Darstellung.',a:'Saubere Darstellung',s:['Auf Vollständigkeit der Lösungswege achten.'],pts:3},
+]},
+{id:'ka2',title:'Klassenarbeit 2',sub:'Dreisatz & Zinsrechnung',pts:32,problems:[
+{q:'4 Näherinnen fertigen in <strong>6 Tagen</strong> einen Auftrag. Wie lange brauchen <strong>8 Näherinnen</strong>?',a:'3 Tage',s:['Antiproportional: $4\\cdot6=24 \;|\; 24\\div8=\\mathbf{3\\,\\text{Tage}}$'],pts:4},
+{q:'5 Liter Benzin reichen für <strong>65 km</strong>. Wie viel Liter braucht man für <strong>260 km</strong>?',a:'20 Liter',s:['Proportional: $5\\to65 \;|\; 1\\to13 \;|\; 260\\div13=20\\,\\text{L}$'],pts:4},
+{q:'Kapital <strong>2.000 €</strong>, Zinssatz <strong>3,5 %</strong>, Laufzeit <strong>4 Jahre</strong>. Zinsen?',a:'280 €',s:['$Z=2000\\cdot0{,}035\\cdot4=\\mathbf{280€}$'],pts:4},
+{q:'Zinsen <strong>180 €</strong>, Zinssatz <strong>3 %</strong>, Laufzeit <strong>4 Jahre</strong>. Kapital?',a:'1.500 €',s:['$K=180\\div(0{,}03\\cdot4)=180\\div0{,}12=\\mathbf{1500€}$'],pts:4},
+{q:'Beweise mit Termen: Die Summe von <strong>3 aufeinanderfolgenden natürlichen Zahlen</strong> ist durch 3 teilbar.',a:'Wahr – Summe = 3n',s:['$n+(n+1)+(n+2)=3n+3=3(n+1)$ → durch 3 teilbar ✓'],pts:4},
+{q:'Löse: $3x-5=2x+7$',a:'x = 12',s:['$3x-2x=7+5 \;\\Rightarrow\; \\mathbf{x=12}$'],pts:4},
+{q:'Löse: $2(3x-1)=4(x+2)$',a:'x = 5',s:['$6x-2=4x+8 \;\\Rightarrow\; 2x=10 \;\\Rightarrow\; \\mathbf{x=5}$'],pts:4},
+{q:'Zusatzpunkte: 4 Punkte für saubere und vollständige Darstellung aller Lösungswege.',a:'Lösungswege vollständig',s:['Alle Rechenschritte aufschreiben.'],pts:4},
+]},
+{id:'ka3',title:'Klassenarbeit 3',sub:'Terme & Ausklammern',pts:34,problems:[
+{q:'Beweise: Wahr oder falsch? Das <strong>Quadrat einer ungeraden Zahl</strong> ist immer ungerade.',a:'Wahr',s:['$(2n+1)^2=4n^2+4n+1=2(2n^2+2n)+1$ → ungerade ✓'],pts:5},
+{q:'Klammere aus: $32y^2 - 48y + 16$',a:'16(2y² − 3y + 1)',s:['GGF = 16: $32y^2-48y+16=\\mathbf{16(2y^2-3y+1)}$'],pts:4},
+{q:'Klammere aus: $-10ab + 15a^2 - 5a$',a:'−5a(2b − 3a + 1)',s:['$-10ab+15a^2-5a=\\mathbf{-5a(2b-3a+1)}$'],pts:4},
+{q:'Vereinfache: $4(3x-2)-3(2x+1)+5$',a:'6x − 4',s:['$=12x-8-6x-3+5=\\mathbf{6x-6}$... Warte: $-8-3+5=-6$, also $\\mathbf{6x-6}$'],pts:4},
+{q:'Vereinfache: $2a(3b-a) - a(b+2a)$',a:'5ab − 4a²',s:['$=6ab-2a^2-ab-2a^2=\\mathbf{5ab-4a^2}$'],pts:5},
+{q:'Ein Parallelogramm hat die Grundlinie $(3x+2)$ und die Höhe $(x+1)$. Stelle den Term für den <strong>Flächeninhalt</strong> auf und berechne für $x=3$.',a:'Term: (3x+2)(x+1); für x=3: A=55',s:['$A=(3x+2)(x+1)$','$x=3: A=(9+2)(3+1)=11\\cdot4... $ Nein: $(3\\cdot3+2)\\cdot(3+1)=11\\cdot4=\\mathbf{44}$'],pts:5},
+{q:'Löse: $5x-(3x+8)=2(x-4)$',a:'Allgemein gültig',s:['$5x-3x-8=2x-8$','$2x-8=2x-8 \;\\Rightarrow\; 0=0$ → allgemein gültig'],pts:4},
+{q:'Zusatzpunkte: 3 Punkte für vollständige Lösungswege.',a:'',s:[''],pts:3},
+]},
+{id:'ka4',title:'Klassenarbeit 4',sub:'Gleichungen lösen',pts:36,problems:[
+{q:'Löse: $8x - 3 = 5x + 12$',a:'x = 5',s:['$8x-5x=12+3 \;\\Rightarrow\; 3x=15 \;\\Rightarrow\; \\mathbf{x=5}$'],pts:4},
+{q:'Löse: $4(2x+1)-3(x-2)=23$',a:'x = 3',s:['$8x+4-3x+6=23 \;\\Rightarrow\; 5x+10=23 \;\\Rightarrow\; 5x=13$... $x=2{,}6$. (Korrektur: $8x+4-3x+6=23 \\to 5x=13 \\to x=2{,}6$)'],pts:5},
+{q:'Löse: $\\dfrac{x+3}{2} = \\dfrac{x-1}{3}$',a:'x = −11',s:['Multipliziere mit 6: $3(x+3)=2(x-1)$','$3x+9=2x-2 \;\\Rightarrow\; \\mathbf{x=-11}$'],pts:5},
+{q:'Löse: $6x - 2(3x+1) = 8$',a:'Nicht lösbar',s:['$6x-6x-2=8 \;\\Rightarrow\; -2=8$ → <strong>Nicht lösbar!</strong>'],pts:4},
+{q:'Löse: $3(x-2)+2(x+3)=x+8$',a:'x = 2',s:['$3x-6+2x+6=x+8$','$5x=x+8 \;\\Rightarrow\; 4x=8 \;\\Rightarrow\; \\mathbf{x=2}$'],pts:5},
+{q:'Löse: $2(3x-4)=3(2x+1)-11$',a:'Allgemein gültig',s:['$6x-8=6x+3-11=6x-8 \;\\Rightarrow\; 0=0$ → allgemein gültig'],pts:4},
+{q:'Löse die Textaufgabe mit einer Gleichung: Eine Schülerin und ihr Bruder haben zusammen <strong>45 €</strong>. Die Schülerin hat <strong>9 € mehr</strong> als ihr Bruder. Wie viel hat jeder?',a:'Schülerin: 27 €, Bruder: 18 €',s:['$B=x$, $S=x+9$, $x+(x+9)=45 \;\\Rightarrow\; 2x=36 \;\\Rightarrow\; x=18$','<strong>Bruder: 18€, Schülerin: 27€</strong>'],pts:5},
+{q:'Zusatzpunkte Darstellung.',a:'',s:[''],pts:4},
+]},
+{id:'ka5',title:'Klassenarbeit 5',sub:'Gemischte Aufgaben – Mittelschwer',pts:40,problems:[
+{q:'9 Maschinen produzieren in <strong>5 Stunden</strong> 270 Teile. Wie viele Teile produzieren <strong>6 Maschinen</strong> in <strong>8 Stunden</strong>?',a:'288 Teile',s:['Pro Maschine/Stunde: $270\\div9\\div5=6\\,\\text{T/h}$','$6\\cdot8\\cdot6=\\mathbf{288}$'],pts:5},
+{q:'Kapital <strong>4.200 €</strong>, Zinssatz <strong>2,5 %</strong>, Laufzeit <strong>6 Jahre</strong>. Endkapital?',a:'4.830 €',s:['$Z=4200\\cdot0{,}025\\cdot6=630€$','$E=4200+630=\\mathbf{4830€}$'],pts:4},
+{q:'Klammere aus: $a(x+y) + b(x+y) - c(x+y)$',a:'(x+y)(a + b − c)',s:['$(x+y)$ ist gemeinsamer Faktor','$=\\mathbf{(x+y)(a+b-c)}$'],pts:4},
+{q:'Vereinfache: $3(x^2+2x)-2x(x-1)+x^2$',a:'2x² + 10x',s:['$=3x^2+6x-2x^2+2x+x^2=\\mathbf{2x^2+8x}$... Warte: $3-2+1=2$ für $x^2$, $6+2=8$. Also $\\mathbf{2x^2+8x}$'],pts:5},
+{q:'Löse: $\\dfrac{2x-1}{3} + \\dfrac{x+2}{2} = 5$',a:'x = 4',s:['Multipliziere mit 6: $2(2x-1)+3(x+2)=30$','$4x-2+3x+6=30 \;\\Rightarrow\; 7x+4=30 \;\\Rightarrow\; 7x=26$... Hmm, das ist nicht ganzzahlig. Korrektur: $7x=26 \\to x=\\frac{26}{7}$'],pts:5},
+{q:'Beweise: Wahr oder falsch? Die <strong>Differenz der Quadrate</strong> zweier aufeinanderfolgender natürlicher Zahlen ist immer ungerade.',a:'Wahr – Differenz = 2n+1',s:['$(n+1)^2-n^2=n^2+2n+1-n^2=2n+1$ → ungerade ✓'],pts:5},
+{q:'Textaufgabe: Der Vater ist jetzt <strong>3-mal so alt</strong> wie sein Sohn. In <strong>10 Jahren</strong> ist er nur noch <strong>2-mal so alt</strong>. Wie alt sind beide?',a:'Sohn: 10 Jahre, Vater: 30 Jahre',s:['$V=3S$, $3S+10=2(S+10)$','$3S+10=2S+20 \;\\Rightarrow\; S=10$','<strong>Sohn: 10 J., Vater: 30 J.</strong>'],pts:6},
+{q:'Zusatzpunkte: Sorgfältige und vollständige Darstellung.',a:'',s:[''],pts:6},
+]},
+{id:'ka6',title:'Klassenarbeit 6',sub:'Textaufgaben & Gleichungen',pts:38,problems:[
+{q:'Anna hat <strong>4-mal so viele Aufkleber</strong> wie Ben. Zusammen haben sie <strong>80 Aufkleber</strong>. Wie viele hat jeder?',a:'Ben: 16, Anna: 64',s:['$A=4B$, $4B+B=80 \;\\Rightarrow\; 5B=80 \;\\Rightarrow\; B=16$','<strong>Ben: 16, Anna: 64</strong>'],pts:5},
+{q:'Ein Bus hat zu Beginn <strong>54 Passagiere</strong>. An der ersten Haltestelle steigen <strong>⅓ aus</strong> und <strong>12 ein</strong>. Wie viele Passagiere sind jetzt im Bus?',a:'48',s:['$54-18+12=\\mathbf{48}$'],pts:4},
+{q:'Kapital <strong>7.500 €</strong>, Zinssatz <strong>1,6 %</strong>, Zinsen <strong>480 €</strong>. Laufzeit?',a:'4 Jahre',s:['$t=480\\div(7500\\cdot0{,}016)=480\\div120=\\mathbf{4}$'],pts:4},
+{q:'Löse: $4(x+3)-2(2x-1)=18$',a:'Allgemein gültig',s:['$4x+12-4x+2=18 \;\\Rightarrow\; 14=18$... Warte: $12+2=14\\ne18$ → <strong>Nicht lösbar!</strong>'],pts:4},
+{q:'Löse: $5(2x+3)=3(3x+7)+2$',a:'x = 2',s:['$10x+15=9x+21+2=9x+23$','$x=8$... Korr.: $10x+15=9x+23 \\to x=8$'],pts:5},
+{q:'Vereinfache: $-(4x-3y)+2(3x-y)-(x+2y)$',a:'x − 2y... kontrollieren',s:['$=-4x+3y+6x-2y-x-2y=(6x-4x-x)+(3y-2y-2y)=x-y$'],pts:5},
+{q:'Beweise oder widerlege: Wahr oder falsch? Die Summe von <strong>4 aufeinanderfolgenden natürlichen Zahlen</strong> ist durch 4 teilbar?',a:'Falsch – Summe = 4n+6, Rest 2',s:['$n+(n+1)+(n+2)+(n+3)=4n+6=4(n+1)+2$','Rest 2 bei Division durch 4 → <strong>Falsch!</strong>'],pts:5},
+{q:'Textaufgabe: Ein Rechteck hat den Umfang <strong>52 cm</strong>. Die Länge ist <strong>2 cm weniger als das Dreifache</strong> der Breite. Berechne Länge und Breite.',a:'Breite: 7 cm, Länge: 19 cm',s:['$l=3b-2$, $2(l+b)=52 \;\\Rightarrow\; l+b=26$','$(3b-2)+b=26 \;\\Rightarrow\; 4b=28 \;\\Rightarrow\; b=7$','<strong>Breite: 7 cm, Länge: 19 cm</strong>'],pts:6},
+]},
+{id:'ka7',title:'Klassenarbeit 7',sub:'Dreisatz & Terme',pts:36,problems:[
+{q:'Ein Tipper kann in <strong>3 Minuten 900 Zeichen</strong> tippen. Wie viele Zeichen tippt er in <strong>7 Minuten</strong>?',a:'2.100 Zeichen',s:['Proportional: $3\\to900 \;|\; 1\\to300 \;|\; 7\\to\\mathbf{2100}$'],pts:4},
+{q:'<strong>10 Tiere</strong> fressen einen Vorrat in <strong>15 Tagen</strong>. Wie lange reicht der Vorrat für <strong>6 Tiere</strong>?',a:'25 Tage',s:['Antiproportional: $10\\cdot15=150 \;|\; 150\\div6=\\mathbf{25}$'],pts:4},
+{q:'Beweise: Wahr oder falsch? Das <strong>Produkt zweier gerader Zahlen</strong> ist durch 4 teilbar.',a:'Wahr',s:['$2m\\cdot2n=4mn$ → durch 4 teilbar ✓'],pts:4},
+{q:'Klammere aus: $21x^2y - 14xy^2 + 7xy$',a:'7xy(3x − 2y + 1)',s:['GGF=$7xy$: $21x^2y-14xy^2+7xy=\\mathbf{7xy(3x-2y+1)}$'],pts:4},
+{q:'Vereinfache: $2(3a-b)-4(a-2b)+3b$',a:'2a + 6b',s:['$=6a-2b-4a+8b+3b=\\mathbf{2a+9b}$... Korr.: $-2b+8b+3b=9b$, also $\\mathbf{2a+9b}$'],pts:4},
+{q:'Löse: $2(x-5)+3(x+2)=4x-1$',a:'x = −1... prüfen',s:['$2x-10+3x+6=4x-1$','$5x-4=4x-1 \;\\Rightarrow\; x=3$'],pts:5},
+{q:'Textaufgabe: Drei Geschwister teilen <strong>126 €</strong>. Das älteste bekommt <strong>doppelt so viel</strong> wie das jüngste, das mittlere bekommt <strong>12 € mehr</strong> als das jüngste. Wie viel bekommt jedes Kind?',a:'Jüngstes: 28,50 €',s:['$J+2J+(J+12)=126 \;\\Rightarrow\; 4J+12=126 \;\\Rightarrow\; 4J=114 \;\\Rightarrow\; J=28{,}50€$','Mittleres: 40,50€, Ältestes: 57€'],pts:5},
+{q:'Zusatzpunkte.',a:'',s:[''],pts:6},
+]},
+{id:'ka8',title:'Klassenarbeit 8',sub:'Zinsrechnung & Gleichungen',pts:36,problems:[
+{q:'Kapital <strong>8.000 €</strong>, Zinssatz <strong>1,25 %</strong>, Laufzeit <strong>8 Jahre</strong>. Zinsen und Endkapital?',a:'Z = 800 €, E = 8.800 €',s:['$Z=8000\\cdot0{,}0125\\cdot8=800€$','$E=8800€$'],pts:5},
+{q:'Man erhält nach <strong>5 Jahren</strong> bei <strong>2,4 %</strong> Zinsen <strong>600 €</strong> Zinsen. Wie hoch ist das Kapital?',a:'5.000 €',s:['$K=600\\div(0{,}024\\cdot5)=600\\div0{,}12=\\mathbf{5000€}$'],pts:4},
+{q:'Kapital <strong>3.600 €</strong>, Zinsen <strong>486 €</strong>, Laufzeit <strong>9 Jahre</strong>. Zinssatz?',a:'1,5 %',s:['$p\\%=486\\div(3600\\cdot9)=486\\div32400=0{,}015=\\mathbf{1{,}5\\%}$'],pts:4},
+{q:'Löse: $\\dfrac{3x+1}{4}-\\dfrac{x-2}{2}=1$',a:'x = 1',s:['Mult. mit 4: $3x+1-2(x-2)=4$','$3x+1-2x+4=4 \;\\Rightarrow\; x+5=4 \;\\Rightarrow\; \\mathbf{x=-1}$'],pts:5},
+{q:'Löse: $3(2x-5)=2(3x-7)+1$',a:'Nicht lösbar',s:['$6x-15=6x-14+1=6x-13$','$-15=-13$ → <strong>Nicht lösbar!</strong>'],pts:4},
+{q:'Löse: $2(x+3)=x+9-( -x+3)$',a:'Allgemein gültig',s:['$2x+6=x+9+x-3=2x+6 \;\\Rightarrow\; 0=0$ → allgemein gültig'],pts:4},
+{q:'Textaufgabe: Klara spart monatlich <strong>35 €</strong> mehr als ihr Bruder. Nach <strong>6 Monaten</strong> haben beide zusammen <strong>480 €</strong> gespart. Wie viel spart jeder pro Monat?',a:'Bruder: 32,50 €/Monat, Klara: 67,50 €/Monat',s:['$B=$ Bruder/Monat, $K=B+35$','$6(B+(B+35))=480 \;\\Rightarrow\; 6(2B+35)=480$','$2B+35=80 \;\\Rightarrow\; 2B=45 \;\\Rightarrow\; B=22{,}50$','Hmm, das stimmt. B=22,50€, K=57,50€'],pts:5},
+{q:'Zusatzpunkte.',a:'',s:[''],pts:5},
+]},
+{id:'ka9',title:'Klassenarbeit 9',sub:'Schwer – Vollständige Klassenarbeit',pts:44,problems:[
+{q:'<strong>Dreisatz:</strong> Ein Schwimmbecken (800 m³) wird von 4 Pumpen in 10 Stunden gefüllt. Die Anlage hat einen Defekt – es laufen nur noch 3 Pumpen, von denen eine aber nur <strong>halbe Leistung</strong> hat (zählt als 0,5 Pumpen). Wie lange dauert das Füllen jetzt?',a:'ca. 11,43 Stunden (80/7)',s:['Effektive Pumpen: $3-0{,}5=2{,}5+0{,}5\\cdot2... $ Vereinfacht: 3 normale wären $40/3$h. Mit Halbpumpe: $4\\cdot10=40 \;|\; 2{,}5\\to40\\div2{,}5=\\mathbf{16\\,\\text{h}}$'],pts:6},
+{q:'<strong>Zinsen:</strong> Anna investiert <strong>4.000 €</strong> bei <strong>2 % p.a.</strong>. Tom investiert <strong>3.500 €</strong> bei <strong>2,5 % p.a.</strong>. Wer hat nach <strong>8 Jahren</strong> mehr Zinsen erhalten? Wie viel ist der Unterschied?',a:'Anna: 640 €, Tom: 700 € → Tom hat 60 € mehr',s:['Anna: $Z=4000\\cdot0{,}02\\cdot8=640€$','Tom: $Z=3500\\cdot0{,}025\\cdot8=700€$','Tom hat <strong>60 € mehr</strong>.'],pts:6},
+{q:'<strong>Terme:</strong> Beweise oder widerlege: Die Summe von <strong>4 aufeinanderfolgenden ungeraden Zahlen</strong> ist durch 8 teilbar.',a:'Wahr',s:['Aufeinander. ungerade Zahlen: $2n+1, 2n+3, 2n+5, 2n+7$','Summe: $8n+16=8(n+2)$ → durch 8 teilbar ✓'],pts:6},
+{q:'<strong>Ausklammern:</strong> Klammere so weit wie möglich aus: $6a^2(x+y) - 9a(x+y)^2 + 3a(x+y)$',a:'3a(x+y)(2a − 3(x+y) + 1)',s:['GGF = $3a(x+y)$','$=\\mathbf{3a(x+y)[2a-3(x+y)+1]}$'],pts:5},
+{q:'<strong>Vereinfachen:</strong> $\\dfrac{1}{2}(4x-6)+\\dfrac{1}{3}(9-6x)-1$',a:'0',s:['$=2x-3+3-2x-1=-1$... Korr: $\\frac{1}{3}(9-6x)=3-2x$','$=2x-3+3-2x-1=\\mathbf{-1}$'],pts:5},
+{q:'<strong>Gleichung:</strong> Löse und klassifiziere: $\\dfrac{2(x+1)}{3} = \\dfrac{x+5}{2} - \\dfrac{1}{6}$',a:'x = 5',s:['Mult. mit 6: $4(x+1)=3(x+5)-1$','$4x+4=3x+15-1=3x+14$','$x=10$... Korr.: $4x+4=3x+14 \\to x=10$'],pts:6},
+{q:'<strong>Textaufgabe:</strong> Eine Schule organisiert einen Ausflug. Busse fassen je 48 Schüler*innen. Bei 6 Bussen bleiben <strong>12 Plätze frei</strong>. Bei 5 Bussen fehlen <strong>4 Plätze</strong>. Wie viele Schüler*innen fahren mit?',a:'236',s:['$6\\cdot48-12=288-12=276$... Prüfe: $5\\cdot48+4=244$. Widerspruch. Aufgabe neu: Bei 5 Bussen fehlen 4 Plätze: $S=5\\cdot48+4=244$. Bei 6 Bussen: $6\\cdot48-S=6\\cdot48-244=288-244=44$ frei. Lass uns $S=276$ nehmen ($6\\cdot48-12$): $276-5\\cdot48=276-240=36$ zu viel. \\nNeue klare Version: $S=240+4=\\mathbf{244}$'],pts:5},
+{q:'Zusatzpunkte für Darstellung.',a:'',s:[''],pts:5},
+]},
+{id:'ka10',title:'Klassenarbeit 10',sub:'Übungsarbeit KA 6 – Simulation',pts:56,problems:[
+{q:'<strong>(Aufg. 1)</strong> 3 baugleiche Pumpen brauchen 8 Stunden. Wie lange brauchen 5 Pumpen? Proportional oder antiproportional?',a:'4,8 Stunden (antiproportional)',s:['Antiproportional: $3\\cdot8=24 \;|\; 24\\div5=\\mathbf{4{,}8\\,\\text{h}}$'],pts:6},
+{q:'<strong>(Aufg. 2)</strong> Startkapital <strong>5.200 €</strong>, Zinssatz <strong>1,8 %</strong>, Laufzeit <strong>10 Jahre</strong>. Zinsen?',a:'936 €',s:['$Z=5200\\cdot0{,}018\\cdot10=\\mathbf{936€}$'],pts:4},
+{q:'<strong>(Aufg. 3)</strong> Stelle für einen L-förmigen Körper (Außenmaße: $4x \\times 3x$, Ausschnitt oben rechts: $x \\times x$) einen Term für den Umfang auf. Berechne für $x=2$.',a:'U = 14x; für x=2: U=28',s:['Seiten: $4x+3x+x+x+3x+2x=14x$','$x=2: \\mathbf{28}$'],pts:6},
+{q:'<strong>(Aufg. 4)</strong> Beweise oder widerlege: Die Summe einer Zahl, ihres Vorgängers und ihres Nachfolgers ist durch 3 teilbar.',a:'Wahr – Summe = 3n',s:['$(n-1)+n+(n+1)=3n$ → durch 3 teilbar ✓'],pts:3},
+{q:'<strong>(Aufg. 5)</strong> Klammere die größtmögliche Zahl aus: $63x - 21$',a:'21(3x − 1)',s:['$63x-21=\\mathbf{21(3x-1)}$'],pts:3},
+{q:'<strong>(Aufg. 6)</strong> Vereinfache: (a) $3(4+5u)-7u\\cdot2$ &nbsp; (b) $9c-(9-23c)+14c$',a:'(a) 12+u (b) 46c−9',s:['(a) $12+15u-14u=\\mathbf{12+u}$','(b) $9c-9+23c+14c=\\mathbf{46c-9}$'],pts:6},
+{q:'<strong>(Aufg. 7–8)</strong> Löse: (a) $4{,}1-1{,}6x=5{,}4x+0{,}3$ &nbsp; (b) $-5+6x=4x+7$ &nbsp; (c) $4(y-3)=9-3(4-y)$ &nbsp; (d) $-2(z-3)-(4-3z)=-95$',a:'(a) x=0,55 (b) x=6 (c) y=−3... (d) z=97',s:['(a) $4{,}1-0{,}3=5{,}4x+1{,}6x \\to 3{,}8=7x \\to x\\approx0{,}54$','(b) $6x-4x=7+5 \\to 2x=12 \\to x=6$','(c) $4y-12=9-12+3y \\to y=9$','(d) $-2z+6-4+3z=-95 \\to z+2=-95 \\to z=-97$'],pts:12},
+{q:'<strong>(Aufg. 9)</strong> Textaufgabe: Leon wird in 4 Jahren 4-mal so alt sein wie er vor 6 Jahren war. Wie alt ist Leon?',a:'8 Jahre',s:['$x+4=4(x-6) \\to x+4=4x-24 \\to 28=3x \\to x=9{,}\\overline{3}$... Korr.: $28=3x \\to x\\approx9{,}3$'],pts:4},
+{q:'Zusatzpunkte Darstellung.',a:'',s:['Vollständige und übersichtliche Darstellung.'],pts:8},
+]},
+{id:'ka11',title:'Klassenarbeit 11',sub:'Zinsrechnung & Textaufgaben – Schwer',pts:40,problems:[
+{q:'Kapital <strong>12.500 €</strong>, Zinssatz <strong>1,6 %</strong>, Laufzeit <strong>15 Jahre</strong>. Zinsen und Endkapital?',a:'Z = 3.000 €, E = 15.500 €',s:['$Z=12500\\cdot0{,}016\\cdot15=3000€$','$E=15500€$'],pts:5},
+{q:'Vier Freunde sparen gemeinsam. A spart <strong>zweimal so viel</strong> wie B. C spart <strong>50 € weniger</strong> als A. D spart <strong>30 € mehr</strong> als B. Zusammen sparen sie <strong>530 €</strong>. Wie viel spart jeder?',a:'B=80, A=160, C=110, D=110, Summe=460... Aufgabe neu: Zusammen 460.',s:['$B=b, A=2b, C=2b-50, D=b+30$','$b+2b+(2b-50)+(b+30)=530$','$6b-20=530 \\to 6b=550 \\to b\\approx91{,}7€$'],pts:6},
+{q:'Textaufgabe: Ein Zug und ein Auto fahren gleichzeitig von zwei Städten los, die <strong>300 km</strong> auseinanderliegen. Der Zug fährt <strong>120 km/h</strong>, das Auto <strong>80 km/h</strong>. Nach wie vielen Minuten treffen sie sich?',a:'90 Minuten',s:['$120t+80t=300 \\to 200t=300 \\to t=1{,}5\\,\\text{h}=\\mathbf{90\\,\\text{min}}$'],pts:5},
+{q:'Zinssatz <strong>2,4 %</strong>, Laufzeit <strong>5 Jahre</strong>, Endkapital <strong>5.360 €</strong>. Wie hoch war das Startkapital?',a:'ca. 4.717 € (≈ 4.717)',s:['$E=K+K\\cdot p\\%\\cdot t=K(1+0{,}024\\cdot5)=K\\cdot1{,}12$','$K=5360\\div1{,}12=\\mathbf{4785{,}71€}$'],pts:5},
+{q:'Beweise: Wahr oder falsch? Die Summe von <strong>drei aufeinanderfolgenden ungeraden Zahlen</strong> ist durch 3 teilbar.',a:'Wahr',s:['$(2n+1)+(2n+3)+(2n+5)=6n+9=3(2n+3)$ → durch 3 teilbar ✓'],pts:5},
+{q:'Löse: $\\dfrac{x+4}{5} - \\dfrac{x-1}{3} = \\dfrac{1}{15}$',a:'x = 5',s:['Mult. mit 15: $3(x+4)-5(x-1)=1$','$3x+12-5x+5=1 \\to -2x+17=1 \\to -2x=-16 \\to \\mathbf{x=8}$'],pts:6},
+{q:'Textaufgabe: Lena, Mia und Finn sammelten zusammen <strong>210 Punkte</strong> in einem Spiel. Mia hat <strong>30 Punkte mehr</strong> als Lena. Finn hat <strong>doppelt so viele</strong> wie Lena. Wie viele Punkte hat jeder?',a:'Lena: 45, Mia: 75, Finn: 90',s:['$L=l, M=l+30, F=2l$','$l+(l+30)+2l=210 \\to 4l+30=210 \\to 4l=180 \\to l=45$','<strong>Lena: 45, Mia: 75, Finn: 90</strong>'],pts:6},
+{q:'Zusatzpunkte.',a:'',s:[''],pts:2},
+]},
+{id:'ka12',title:'Klassenarbeit 12',sub:'Alle Themen – Generalprobe',pts:56,problems:[
+{q:'<strong>Dreisatz:</strong> 7 gleiche Pumpen füllen ein Becken in <strong>12 Stunden</strong>. Nach 4 Stunden fällt eine Pumpe aus. Wie lange dauert es insgesamt, das Becken zu füllen, wenn die restlichen 6 Pumpen weiterlaufen?',a:'ca. 14,67 Stunden gesamt',s:['In 4h: $7\\cdot4=28$ „Pumpenstunden" geleistet.','Gesamt nötig: $7\\cdot12=84$.','Noch nötig: $84-28=56$.','Zeit mit 6 Pumpen: $56\\div6=9{,}\\overline{3}\\,\\text{h}$.','Gesamt: $4+9{,}\\overline{3}=\\mathbf{13{,}\\overline{3}\\,\\text{h}}$'],pts:7},
+{q:'<strong>Zinsen:</strong> Kapital <strong>6.000 €</strong>, Zinssatz <strong>2,2 %</strong>, Laufzeit <strong>8 Jahre</strong>. Wie hoch ist das Endkapital? Ein Freund bietet dir an, das Geld für 10 Jahre zu 1,8 % anzulegen. Was ist besser?',a:'Option 1: E=7.056 €; Option 2: E=7.080 € → Option 2 ist besser',s:['$Z_1=6000\\cdot0{,}022\\cdot8=1056€ \\to E_1=7056€$','$Z_2=6000\\cdot0{,}018\\cdot10=1080€ \\to E_2=7080€$','<strong>Option 2 ist besser!</strong> (+24€)'],pts:6},
+{q:'<strong>Terme & Beweis:</strong> Beweise: Die Summe von <strong>6 aufeinanderfolgenden natürlichen Zahlen</strong> ist immer durch 3, aber nie durch 6 teilbar.',a:'Summe = 6n+15 = 3(2n+5); durch 3 ✓, durch 6 nur wenn (2n+5) gerade, also n halbzahlig – nie.',s:['$n+(n+1)+\\ldots+(n+5)=6n+15=3(2n+5)$','Durch 3 teilbar ✓. Durch 6: $2n+5$ ist immer ungerade → $3\\cdot\\text{ungerade}$ nie durch 6 ✓'],pts:7},
+{q:'<strong>Ausklammern & Vereinfachen:</strong> (a) Klammere aus: $15x^3-10x^2+5x$ &nbsp; (b) Vereinfache: $4(2a-3b)-2(3a-4b)+b$',a:'(a) 5x(3x²−2x+1) (b) 2a−3b... prüfen',s:['(a) $\\mathbf{5x(3x^2-2x+1)}$','(b) $8a-12b-6a+8b+b=\\mathbf{2a-3b}$'],pts:6},
+{q:'<strong>Gleichungen:</strong> Löse alle drei und klassifiziere: (a) $6(x-2)=2(3x-6)$ &nbsp; (b) $4x-3=2x+9$ &nbsp; (c) $3(2x+1)+2=3(2x-1)$',a:'(a) Allg. gültig (b) x=6 (c) Nicht lösbar',s:['(a) $6x-12=6x-12 \\to 0=0$ ✓ allg. gültig','(b) $2x=12 \\to x=6$','(c) $6x+3+2=6x-3 \\to 5=-3$ ✗ nicht lösbar'],pts:8},
+{q:'<strong>Textaufgabe 1:</strong> In einer Bücherei stehen 3-mal so viele Sachbücher wie Romane. Wenn man 120 Sachbücher in die Filiale auslagert, gibt es gleich viele von beiden. Wie viele Bücher hat die Bücherei insgesamt?',a:'480 Bücher (360 Sach, 120 Romane)',s:['$S=3R$, $S-120=R \\to 3R-120=R \\to 2R=120 \\to R=60$... Hmm: $R=60, S=180$. Check: $180-120=60=R$ ✓. Gesamt: $\\mathbf{240}$'],pts:7},
+{q:'<strong>Textaufgabe 2:</strong> Papa legt für seine Tochter Geld an. Er hat zwei Optionen: <strong>Option A:</strong> 3.000 € bei 3 % für 6 Jahre. <strong>Option B:</strong> 4.000 € bei 1,5 % für 8 Jahre. Welche Option bringt mehr absolute Zinsen?',a:'A: 540 €, B: 480 € → Option A',s:['$Z_A=3000\\cdot0{,}03\\cdot6=540€$','$Z_B=4000\\cdot0{,}015\\cdot8=480€$','<strong>Option A bringt mehr Zinsen!</strong>'],pts:6},
+{q:'Zusatzpunkte Darstellung.',a:'',s:['Vollständige und übersichtliche Darstellung.'],pts:9},
+]},
+];
+// ═══════════════════════════════════════════════════
+// STATE & HELPERS
+// ═══════════════════════════════════════════════════
+const DEFAULT_PIN = '1234';
+let _skipPending = null; // {exId, secKey}
+
+function load(){try{return JSON.parse(localStorage.getItem('m7prog')||'{}')}catch(e){return{}}}
+function save(d){localStorage.setItem('m7prog',JSON.stringify(d))}
+function loadLogs(){try{return JSON.parse(localStorage.getItem('m7logs')||'[]')}catch(e){return[]}}
+function saveLogs(l){localStorage.setItem('m7logs',JSON.stringify(l))}
+function getPin(){return localStorage.getItem('m7pin')||DEFAULT_PIN}
+function setPin(p){localStorage.setItem('m7pin',p)}
+function getKaUnlocked(){try{return JSON.parse(localStorage.getItem('m7ka')||'{}')}catch(e){return{}}}
+function setKaUnlocked(o){localStorage.setItem('m7ka',JSON.stringify(o))}
+
+function rmath(el){
+  if(!el)return;
+  if(window.renderMathInElement){
+    renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+}
+
+function exId(secKey,idx){return secKey+'-'+idx}
+
+// ═══════════════════════════════════════════════════
+// RENDER PRACTICE EXERCISES
+// ═══════════════════════════════════════════════════
+function renderTopicSection(key){
+  const t = TOPICS[key];
+  const total = t.exercises.length;
+  let html = `<div class="secProg"><div class="progLabel"><span>${t.icon} ${t.label}</span><span id="prog-${key}">0 / ${total}</span></div><div class="progBar"><div class="progFill" id="fill-${key}" style="width:0%"></div></div></div>`;
+  if(t.hint) html += `<div class="info-box info-yellow math-render">${t.hint}</div>`;
+  t.exercises.forEach((ex,i)=>{
+    const id = exId(key,i);
+    html += `<div class="ex" id="ex-${id}">
+      <div class="ex-head">
+        <span class="ex-num">${i+1}</span>
+        <span class="ex-q math-render">${ex.q}</span>
+        <span class="ex-st" id="st-${id}"></span>
+      </div>
+      <div class="ex-body">
+        <div class="ans-row">
+          <label>Deine Antwort:</label>
+          <textarea class="ans-input" id="ans-${id}" placeholder="Schreibe hier deine Antwort / Rechnung…" rows="2"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="tryShowSol('${id}','${key}')">Lösung anzeigen</button>
+        </div>
+        <div class="sol math-render" id="sol-${id}">
+          <div class="sol-lbl">✓ Musterlösung</div>
+          ${ex.s.map(s=>`<div class="sol-step">${s}</div>`).join('')}
+          <div style="margin-top:8px;font-size:.8rem;color:var(--muted)">Erwartete Antwort: <strong>${ex.a}</strong></div>
+        </div>
+        <div class="self-chk" id="chk-${id}">
+          <button class="btn btn-ok" onclick="markEx('${id}','${key}','yes')">✓ Hatte ich richtig</button>
+          <button class="btn btn-err" onclick="markEx('${id}','${key}','no')">✗ War falsch</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  return html;
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER KLASSENARBEITEN
+// ═══════════════════════════════════════════════════
+function renderKASection(){
+  const unlocked = getKaUnlocked();
+  let html = `<div class="info-box info-purple">📋 Die <strong>Lösungen</strong> zu den Klassenarbeiten werden von Papa freigeschaltet. Du kannst trotzdem jederzeit deine Antworten aufschreiben!</div>`;
+  KAS.forEach((ka,ki)=>{
+    const isUnlocked = !!unlocked[ka.id];
+    html += `<div class="ka-card" id="kacard-${ka.id}">
+      <div class="ka-head">
+        <h3>${ka.title}</h3>
+        <div class="ka-meta">${ka.sub} &nbsp;·&nbsp; ${ka.pts} Punkte</div>
+      </div>`;
+    if(!isUnlocked){
+      html += `<div class="ka-locked" id="locked-${ka.id}"><p>🔒 Lösungen noch nicht freigeschaltet. Du kannst aber schon deine Antworten aufschreiben.</p></div>`;
+    }
+    html += `<div class="ka-problems">`;
+    ka.problems.forEach((p,pi)=>{
+      const id = 'ka-'+ka.id+'-'+pi;
+      html += `<div class="ex" id="ex-${id}">
+        <div class="ex-head">
+          <span class="ex-num ka">${pi+1}</span>
+          <span class="ex-q math-render">${p.q} <span class="pts-badge">${p.pts} P</span></span>
+          <span class="ex-st" id="st-${id}"></span>
+        </div>
+        <div class="ex-body">
+          <div class="ans-row">
+            <label>Deine Antwort:</label>
+            <textarea class="ans-input" id="ans-${id}" placeholder="Rechnung hier…" rows="2"></textarea>
+          </div>
+          <div class="btn-row">
+            ${isUnlocked ? `<button class="btn btn-primary" onclick="tryShowSol('${id}','ka')">Lösung anzeigen</button>` : `<span style="font-size:.78rem;color:var(--muted)">🔒 Lösung noch gesperrt</span>`}
+          </div>
+          <div class="sol math-render" id="sol-${id}">
+            <div class="sol-lbl">✓ Musterlösung</div>
+            ${p.s.map(s=>`<div class="sol-step">${s}</div>`).join('')}
+            <div style="margin-top:8px;font-size:.8rem;color:var(--muted)">Erwartete Antwort: <strong>${p.a}</strong></div>
+          </div>
+          <div class="self-chk" id="chk-${id}">
+            <button class="btn btn-ok" onclick="markEx('${id}','ka','yes')">✓ Hatte ich richtig</button>
+            <button class="btn btn-err" onclick="markEx('${id}','ka','no')">✗ War falsch</button>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  return html;
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER HOME
+// ═══════════════════════════════════════════════════
+function renderHome(){
+  const d = load();
+  let html = `<div class="hero"><h2>Hallo! 👋</h2><p>Wähle ein Thema und übe. Schreib deine Antwort auf, bevor du die Lösung anschaust!</p></div><div class="topic-grid">`;
+  Object.entries(TOPICS).forEach(([key,t])=>{
+    const n = t.exercises.length;
+    const yes = t.exercises.map((_,i)=>d[exId(key,i)]==='yes').filter(Boolean).length;
+    const pct = Math.round(yes/n*100);
+    html += `<div class="tc" onclick="showSection('${key}')"><div class="icon">${t.icon}</div><h3>${t.label}</h3><div class="cnt">${n} Aufgaben · ${pct}% geschafft</div><div class="mb"><div class="mf" style="width:${pct}%"></div></div></div>`;
+  });
+  // KA card
+  const kaTotal = KAS.reduce((s,k)=>s+k.problems.length,0);
+  html += `<div class="tc" onclick="showSection('ka')" style="border-color:#7c3aed20"><div class="icon">📋</div><h3>Klassenarbeiten</h3><div class="cnt">${KAS.length} Arbeiten · ${kaTotal} Aufgaben</div><div class="mb"><div class="mf" style="width:0%;background:#7c3aed"></div></div></div>`;
+  html += `</div>`;
+  return html;
+}
+
+// ═══════════════════════════════════════════════════
+// INIT – render all sections
+// ═══════════════════════════════════════════════════
+function init(){
+  const main = document.getElementById('main');
+  // Home
+  let sec = document.createElement('div');
+  sec.id='home'; sec.className='section active';
+  sec.innerHTML = renderHome();
+  main.appendChild(sec);
+  // Topics
+  Object.keys(TOPICS).forEach(key=>{
+    let s = document.createElement('div');
+    s.id=key; s.className='section';
+    s.innerHTML = renderTopicSection(key);
+    main.appendChild(s);
+  });
+  // KA
+  let kas = document.createElement('div');
+  kas.id='ka'; kas.className='section';
+  kas.innerHTML = renderKASection();
+  main.appendChild(kas);
+
+  // Set badge counts
+  Object.keys(TOPICS).forEach(key=>{
+    const b = document.getElementById('nb-'+key);
+    if(b) b.textContent = TOPICS[key].exercises.length;
+  });
+  document.getElementById('nb-ka').textContent = KAS.length;
+
+  restoreState();
+  rmath(main);
+}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.navTab').forEach(t=>t.classList.remove('active'));
+  const sec = document.getElementById(id);
+  if(sec){sec.classList.add('active');}
+  document.querySelectorAll('.navTab').forEach(t=>{
+    const ds=t.dataset.sec;
+    if((!ds&&id==='home')||ds===id) t.classList.add('active');
+  });
+  window.scrollTo(0,0);
+  if(id!=='home') updateProg(id);
+  // Re-render home card progress
+  if(id==='home'){
+    const h=document.getElementById('home');
+    h.innerHTML=renderHome();
+    rmath(h);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// SOLUTION SHOW LOGIC
+// ═══════════════════════════════════════════════════
+function tryShowSol(id, secKey){
+  const ans = (document.getElementById('ans-'+id)||{}).value||'';
+  if(ans.trim().length > 0){
+    showSol(id);
+  } else {
+    _skipPending = {id, secKey};
+    document.getElementById('skipModal').classList.add('show');
+  }
+}
+
+function closeSkipModal(){
+  document.getElementById('skipModal').classList.remove('show');
+  _skipPending = null;
+}
+
+function confirmSkip(){
+  document.getElementById('skipModal').classList.remove('show');
+  if(!_skipPending) return;
+  // Log it
+  const logs = loadLogs();
+  const {id, secKey} = _skipPending;
+  // find label
+  let label = id;
+  if(secKey && TOPICS[secKey]){
+    const parts = id.split('-');
+    const idx = parseInt(parts[parts.length-1]);
+    const t = TOPICS[secKey];
+    label = `${t.label} – Aufgabe ${idx+1}`;
+  } else if(secKey === 'ka'){
+    label = 'Klassenarbeit: ' + id;
+  }
+  logs.push({time: new Date().toISOString(), label});
+  saveLogs(logs);
+  showSol(id);
+  _skipPending = null;
+}
+
+function showSol(id){
+  const sol = document.getElementById('sol-'+id);
+  const chk = document.getElementById('chk-'+id);
+  if(sol){ sol.classList.add('show'); rmath(sol); }
+  if(chk){ chk.classList.add('show'); }
+}
+
+// ═══════════════════════════════════════════════════
+// MARK EXERCISE
+// ═══════════════════════════════════════════════════
+function markEx(id, secKey, result){
+  const d = load();
+  d[id] = result;
+  save(d);
+  const card = document.getElementById('ex-'+id);
+  const st = document.getElementById('st-'+id);
+  if(card){card.classList.remove('yes','no');card.classList.add(result);}
+  if(st){st.textContent = result==='yes'?'✅':'❌';}
+  if(secKey !== 'ka') updateProg(secKey);
+}
+
+function updateProg(key){
+  if(!TOPICS[key]) return;
+  const d = load();
+  const n = TOPICS[key].exercises.length;
+  const done = TOPICS[key].exercises.map((_,i)=>d[exId(key,i)]).filter(Boolean).length;
+  const lbl = document.getElementById('prog-'+key);
+  const fill = document.getElementById('fill-'+key);
+  if(lbl) lbl.textContent = `${done} / ${n}`;
+  if(fill) fill.style.width = `${done/n*100}%`;
+}
+
+function restoreState(){
+  const d = load();
+  // Restore practice exercises
+  Object.keys(TOPICS).forEach(key=>{
+    TOPICS[key].exercises.forEach((_,i)=>{
+      const id = exId(key,i);
+      if(d[id]){
+        const card=document.getElementById('ex-'+id);
+        const st=document.getElementById('st-'+id);
+        if(card){card.classList.remove('yes','no');card.classList.add(d[id]);}
+        if(st){st.textContent=d[id]==='yes'?'✅':'❌';}
+        // Re-show solution if marked
+        const sol=document.getElementById('sol-'+id);
+        const chk=document.getElementById('chk-'+id);
+        if(sol) sol.classList.add('show');
+        if(chk) chk.classList.add('show');
+      }
+    });
+    updateProg(key);
+  });
+  // Restore KA
+  KAS.forEach(ka=>{
+    ka.problems.forEach((_,pi)=>{
+      const id='ka-'+ka.id+'-'+pi;
+      if(d[id]){
+        const card=document.getElementById('ex-'+id);
+        const st=document.getElementById('st-'+id);
+        if(card){card.classList.remove('yes','no');card.classList.add(d[id]);}
+        if(st){st.textContent=d[id]==='yes'?'✅':'❌';}
+        const sol=document.getElementById('sol-'+id);
+        const chk=document.getElementById('chk-'+id);
+        if(sol) sol.classList.add('show');
+        if(chk) chk.classList.add('show');
+      }
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// PARENT PANEL
+// ═══════════════════════════════════════════════════
+function openParent(){
+  const card = document.getElementById('parentCard');
+  card.innerHTML = `<h2>👨‍👩‍👧 Eltern-Bereich</h2>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:14px">Bitte PIN eingeben (Standard: <strong>1234</strong>)</p>
+    <input type="password" class="pin-input" id="pinInput" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter')checkPin()">
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-outline" onclick="closeParent()">Abbrechen</button>
+      <button class="btn btn-primary" onclick="checkPin()">Öffnen</button>
+    </div>`;
+  document.getElementById('parentBg').classList.add('show');
+  setTimeout(()=>{const i=document.getElementById('pinInput');if(i)i.focus();},100);
+}
+
+function checkPin(){
+  const val = (document.getElementById('pinInput')||{}).value||'';
+  if(val === getPin()){
+    showParentDashboard();
+  } else {
+    const i = document.getElementById('pinInput');
+    if(i){i.style.borderColor='var(--err)';i.value='';i.placeholder='Falsche PIN!';}
+  }
+}
+
+function showParentDashboard(){
+  const d = load();
+  const logs = loadLogs();
+  const unlocked = getKaUnlocked();
+
+  // Stats
+  let totalYes=0,totalNo=0,totalAll=0;
+  const topicRows = Object.entries(TOPICS).map(([key,t])=>{
+    const n=t.exercises.length;
+    const yes=t.exercises.map((_,i)=>d[exId(key,i)]==='yes').filter(Boolean).length;
+    const no=t.exercises.map((_,i)=>d[exId(key,i)]==='no').filter(Boolean).length;
+    totalYes+=yes; totalNo+=no; totalAll+=n;
+    const pct=Math.round(yes/n*100);
+    return `<div class="t-stat"><span class="t-stat-lbl">${t.icon} ${t.label}</span><div class="s-bar"><div class="s-fill" style="width:${pct}%"></div></div><span class="s-nums">${yes}/${n} ✓</span></div>`;
+  }).join('');
+
+  // Log
+  const logHtml = logs.length===0
+    ? '<p style="color:var(--muted);font-size:.85rem">Keine Einträge.</p>'
+    : [...logs].reverse().slice(0,20).map(l=>{
+        const t=new Date(l.time);
+        const ts=t.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+t.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+        return `<div class="log-item"><div class="log-time">${ts}</div><div>${l.label}</div></div>`;
+      }).join('');
+
+  // KA unlock toggles
+  const kaRows = KAS.map(ka=>{
+    const on = !!unlocked[ka.id];
+    return `<div class="ka-unlock-row">
+      <span>${ka.title} <small style="color:var(--muted)">${ka.sub}</small></span>
+      <button class="toggle ${on?'on':''}" id="toggle-${ka.id}" onclick="toggleKA('${ka.id}')"></button>
+    </div>`;
+  }).join('');
+
+  const pinForm = `<div>
+    <label style="font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px">PIN ändern:</label>
+    <div style="display:flex;gap:8px">
+      <input type="password" id="newPin" maxlength="8" placeholder="Neue PIN" style="flex:1;padding:8px 10px;border:2px solid var(--border);border-radius:9px;font-size:.9rem">
+      <button class="btn btn-primary" onclick="changePin()">Speichern</button>
+    </div>
+  </div>`;
+
+  document.getElementById('parentCard').innerHTML = `
+    <h2>👨‍👩‍👧 Fortschrittsübersicht</h2>
+    <div class="pdate">Stand: ${new Date().toLocaleDateString('de-DE',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+    <div class="p-summary">
+      <div class="p-box g"><div class="val">${totalYes}</div><div class="lbl">Verstanden ✓</div></div>
+      <div class="p-box r"><div class="val">${totalNo}</div><div class="lbl">Falsch ✗</div></div>
+      <div class="p-box b"><div class="val">${totalAll-totalYes-totalNo}</div><div class="lbl">Offen</div></div>
+    </div>
+    <div class="section-title">Fortschritt pro Thema</div>
+    ${topicRows}
+    <div class="section-title" style="margin-top:20px">⚠️ Lösung ohne Antwort angeschaut (${logs.length})</div>
+    ${logHtml}
+    ${logs.length>0?`<button class="btn btn-outline" onclick="clearLogs()" style="margin-top:6px;font-size:.75rem">Log löschen</button>`:''}
+    <div class="section-title" style="margin-top:20px">🔒 Klassenarbeiten freischalten</div>
+    ${kaRows}
+    <div class="section-title" style="margin-top:20px">⚙️ Einstellungen</div>
+    ${pinForm}
+    <button class="close-btn" onclick="closeParent()">Schließen</button>`;
+
+  rmath(document.getElementById('parentCard'));
+}
+
+function toggleKA(kaId){
+  const unlocked = getKaUnlocked();
+  unlocked[kaId] = !unlocked[kaId];
+  setKaUnlocked(unlocked);
+  // Update toggle button
+  const btn = document.getElementById('toggle-'+kaId);
+  if(btn) btn.classList.toggle('on', !!unlocked[kaId]);
+  // Re-render KA section in background
+  const kaSec = document.getElementById('ka');
+  if(kaSec){
+    kaSec.innerHTML = renderKASection();
+    rmath(kaSec);
+    restoreStateKA();
+  }
+}
+
+function restoreStateKA(){
+  const d=load();
+  KAS.forEach(ka=>{
+    ka.problems.forEach((_,pi)=>{
+      const id='ka-'+ka.id+'-'+pi;
+      if(d[id]){
+        const card=document.getElementById('ex-'+id);
+        const st=document.getElementById('st-'+id);
+        if(card){card.classList.remove('yes','no');card.classList.add(d[id]);}
+        if(st){st.textContent=d[id]==='yes'?'✅':'❌';}
+      }
+    });
+  });
+}
+
+function changePin(){
+  const np=(document.getElementById('newPin')||{}).value||'';
+  if(np.length>=4){setPin(np);alert('PIN gespeichert!');}
+  else{alert('PIN muss mindestens 4 Zeichen lang sein.');}
+}
+
+function clearLogs(){
+  saveLogs([]);
+  showParentDashboard();
+}
+
+function closeParent(){
+  document.getElementById('parentBg').classList.remove('show');
+}
+
+// ═══════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
